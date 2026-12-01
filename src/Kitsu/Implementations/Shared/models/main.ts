@@ -33,17 +33,17 @@ export interface MangaAttributes {
   titles?: Record<string, string | null | undefined>;
   canonicalTitle?: string;
   abbreviatedTitles?: string[] | null;
-  /** Percentage as a string, e.g. "82.28" */
+  // Percentage as a string, e.g. "82.28"
   averageRating?: string | null;
   ageRating?: "G" | "PG" | "R" | "R18" | null;
-  /** current | finished | tba | unreleased | upcoming */
+  // current | finished | tba | unreleased | upcoming
   status?: string | null;
   subtype?: string | null;
   chapterCount?: number | null;
   volumeCount?: number | null;
   posterImage?: KitsuImage | null;
   serialization?: string | null;
-  /** YYYY-MM-DD */
+  // YYYY-MM-DD
   startDate?: string | null;
   endDate?: string | null;
 }
@@ -55,11 +55,11 @@ interface LibraryEntryAttributes {
   status?: LibraryStatus;
   progress?: number;
   progressedAt?: string | null;
-  /** Volumes the user owns; Kitsu has no volumes-read field. */
+  // Volumes the user owns; Kitsu has no volumes-read field.
   volumesOwned?: number;
-  /** How many times the user has reread the title. */
+  // How many times the user has reread the title.
   reconsumeCount?: number;
-  /** 2 to 20, shown by Kitsu as 1 to 10; null when not rated. */
+  // 2 to 20, shown by Kitsu as 1 to 10; null when not rated.
   ratingTwenty?: number | null;
   notes?: string | null;
   private?: boolean;
@@ -77,7 +77,7 @@ export type UserResource = JsonApiResource<UserAttributes>;
 export interface TokenResponse {
   access_token: string;
   refresh_token: string;
-  /** Seconds until the access token expires (30 days by default) */
+  // Seconds until the access token expires (30 days by default)
   expires_in: number;
 }
 

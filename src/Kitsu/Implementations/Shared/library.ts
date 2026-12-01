@@ -9,17 +9,12 @@ import type {
 } from "./models/main";
 import { manga, session } from "./parser/main";
 
-/** The list a new entry lands on when none was picked: Currently reading once a chapter is read. */
+// The list a new entry lands on when none was picked: Currently reading once a chapter is read.
 export function newEntryStatus(progress = 0): LibraryStatus {
   return progress > 0 ? "current" : "planned";
 }
 
-/**
- * Auto complete: a series Kitsu lists as finished, whose last chapter is now
- * read, moves to Completed. Only titles that are new or on Currently reading
- * or Plan to read move: Dropped, On hold and Completed are the user's choice,
- * and a series with no known chapter total (still running) never completes.
- */
+// Dropped, On hold and Completed are never moved.
 export function shouldAutoComplete(
   entryStatus: LibraryStatus | undefined,
   progress: number,
@@ -32,28 +27,26 @@ export function shouldAutoComplete(
   );
 }
 
-/** The parts of a library entry the user can change. */
+// The parts of a library entry the user can change.
 export interface LibraryChanges {
   progress?: number;
   status?: LibraryStatus;
   volumesOwned?: number;
   reconsumeCount?: number;
-  /** 2 to 20 (1 to 10 in half steps); null clears the rating. */
+  // 2 to 20 (1 to 10 in half steps); null clears the rating.
   ratingTwenty?: number | null;
-  /** Null clears the notes. */
+  // Null clears the notes.
   notes?: string | null;
   private?: boolean;
-  /** Kitsu timestamps; null clears the date. */
+  // Kitsu timestamps; null clears the date.
   startedAt?: string | null;
   finishedAt?: string | null;
 }
 
-/**
- * Dates to add when a write moves a title onto a list: today as the start date
- * on Currently reading, today as the finish date on Completed. A date that is
- * already set, or that this write sets itself, is left alone. `before` is the
- * entry as it is now, undefined for a title that is not in the library.
- */
+// Dates to add when a write moves a title onto a list: today as the start date
+// on Currently reading, today as the finish date on Completed. A date that is
+// already set, or that this write sets itself, is left alone. `before` is the
+// entry as it is now, undefined for a title that is not in the library.
 export function autoDates(
   before: Omit<LibraryChanges, "progress"> | undefined,
   changes: LibraryChanges,
@@ -85,12 +78,11 @@ export async function findLibraryEntry(mangaId: string): Promise<LibraryEntryRes
   return doc.data[0];
 }
 
-/** What the progress screens need to know about a series. */
+// What the progress screens need to know about a series.
 export async function getMangaSummary(mangaId: string): Promise<{
   title: string;
   alternativeTitles: string[];
   status: string | undefined;
-  /** Kitsu lists the series as finished (not just "Finished" text). */
   finished: boolean;
   published: string | undefined;
   chapterCount: number | undefined;
@@ -118,11 +110,9 @@ export async function getMangaSummary(mangaId: string): Promise<{
   };
 }
 
-/**
- * Writes `changes` to the user's library: updates entry `entryId`, or adds the
- * title (on the chosen list, else Plan to read, or Currently reading once a
- * chapter is read) when there is no entry yet. Returns the id of the entry that was written.
- */
+// Writes `changes` to the user's library: updates entry `entryId`, or adds the
+// title (on the chosen list, else Plan to read, or Currently reading once a
+// chapter is read) when there is no entry yet. Returns the id of the entry that was written.
 export async function saveLibraryEntry(
   mangaId: string,
   entryId: string | undefined,
@@ -163,19 +153,15 @@ export async function saveLibraryEntry(
   return doc.data.id;
 }
 
-/**
- * Kitsu progress is a whole number. Sources use decimals (10.5), zero
- * (prologues) and sometimes garbage; reduce all of that to a safe integer.
- */
+// Kitsu progress is a whole number. Sources use decimals (10.5), zero
+// (prologues) and sometimes garbage; reduce all of that to a safe integer.
 function toProgress(chapterNum: number): number {
   return Number.isFinite(chapterNum) && chapterNum > 0 ? Math.floor(chapterNum) : 0;
 }
 
-/**
- * Records that these chapters of one manga were read: the highest one becomes
- * the user's progress, but progress never goes down and never exceeds the
- * series' chapter count (Kitsu rejects anything higher).
- */
+// Records that these chapters of one manga were read: the highest one becomes
+// the user's progress, but progress never goes down and never exceeds the
+// series' chapter count (Kitsu rejects anything higher).
 export async function syncReadChapters(mangaId: string, chapterNums: number[]): Promise<void> {
   const logPrefix = "[syncReadChapters]";
 
@@ -199,7 +185,6 @@ export async function syncReadChapters(mangaId: string, chapterNums: number[]): 
       : entry.attributes.status === "planned" && Math.max(target, current) > 0
         ? "current"
         : undefined;
-  // Last chapter of a finished series read: Completed, with a finish date from autoDates.
   if (series != null && shouldAutoComplete(entry?.attributes.status, target, series)) {
     status = "completed";
   }
@@ -228,12 +213,12 @@ export async function syncReadChapters(mangaId: string, chapterNums: number[]): 
   });
 }
 
-/** Kitsu timestamp to `YYYY-MM-DD` (UTC), or "" when the date is not set. */
+// Kitsu timestamp to `YYYY-MM-DD` (UTC), or "" when the date is not set.
 export function toDateText(iso: string | null | undefined): string {
   return iso?.slice(0, 10) ?? "";
 }
 
-/** `YYYY-MM-DD` to a Kitsu timestamp; "" gives null, which clears the date. */
+// `YYYY-MM-DD` to a Kitsu timestamp; "" gives null, which clears the date.
 export function parseDateText(text: string): string | null {
   const trimmed = text.trim();
   if (trimmed === "") {
@@ -251,7 +236,7 @@ export function parseDateText(text: string): string | null {
   return date.toISOString();
 }
 
-/** Today on the user's own calendar, as a Kitsu timestamp. */
+// Today on the user's own calendar, as a Kitsu timestamp.
 export function todayTimestamp(): string {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");

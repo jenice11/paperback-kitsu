@@ -17,10 +17,7 @@ function parseContentRating(attributes: MangaAttributes): ContentRating {
   return ContentRating.EVERYONE;
 }
 
-/**
- * English title first, then the canonical title, then every
- * other distinct title in any language, then the abbreviated titles.
- */
+// English first: canonicalTitle is often romanized Korean or Japanese.
 function parseTitles(attributes: MangaAttributes): string[] {
   const all = [
     attributes.titles?.en,
@@ -68,7 +65,7 @@ function parseStatus(status: string | null | undefined): string {
   }
 }
 
-/** `2018-04-01 to 2023-07-15`, or just `2018-04-01` while it runs; undefined without a start date. */
+// `2018-04-01 to 2023-07-15`, or just `2018-04-01` while it runs; undefined without a start date.
 function parsePublished(attributes: MangaAttributes): string | undefined {
   const { startDate, endDate } = attributes;
   if (!startDate) {

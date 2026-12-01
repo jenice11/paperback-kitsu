@@ -77,7 +77,7 @@ export class MangaProgressForm extends Form {
   published: string | undefined;
   chapterCount: number | undefined;
   entryId: string | undefined;
-  /** The list the user has picked; undefined until known or picked. */
+  // The list the user has picked; undefined until known or picked.
   status: LibraryStatus | undefined;
   initialStatus: LibraryStatus | undefined;
   initialRating: number | null = null;
@@ -381,7 +381,6 @@ export class MangaProgressForm extends Form {
     // Kitsu may have changed since the form opened: use its entry as it is now.
     const latest = await findLibraryEntry(this.mangaId);
     this.entryId = latest?.id;
-    // Last chapter of a finished series saved with no list picked: Completed.
     if (
       changes.status === undefined &&
       changes.progress !== undefined &&

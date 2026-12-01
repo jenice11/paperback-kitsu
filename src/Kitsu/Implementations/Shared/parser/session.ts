@@ -8,7 +8,7 @@ export const NOT_LOGGED_IN = "You are not logged in, please log in through the K
 export interface Session {
   accessToken: string;
   refreshToken: string;
-  /** Epoch milliseconds at which the access token expires */
+  // Epoch milliseconds at which the access token expires
   expiresAt: number;
   userId: string;
   username?: string;

@@ -2,7 +2,7 @@
 
 type Constructor = { prototype: object };
 
-/** Copies the methods of each feature class onto the extension class. */
+// Copies the methods of each feature class onto the extension class.
 export function applyMixins(derivedCtor: Constructor, constructors: Constructor[]): void {
   for (const baseCtor of constructors) {
     for (const name of Object.getOwnPropertyNames(baseCtor.prototype)) {

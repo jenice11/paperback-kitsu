@@ -36,13 +36,11 @@ interface RequestOptions {
   method?: "GET" | "POST" | "PATCH";
   query?: Query;
   body?: object;
-  /**
-   * required: throws if logged out (default)
-   * optional: sends the token if there is one (Kitsu hides R18 titles from
-   *           anonymous requests, so search and details use this)
-   */
+  // required: throws if logged out (default)
+  // optional: sends the token if there is one (Kitsu hides R18 titles from
+  //           anonymous requests, so search and details use this)
   auth?: "required" | "optional";
-  /** Use this token instead of the stored session (login, before one exists). Never retried. */
+  // Use this token instead of the stored session (login, before one exists). Never retried.
   token?: string;
 }
 
@@ -143,7 +141,7 @@ export async function login(username: string, password: string): Promise<session
 
 let refreshInFlight: Promise<session.Session> | undefined;
 
-/** Concurrent callers share one refresh, in case Kitsu rotates refresh tokens. */
+// Concurrent callers share one refresh, in case Kitsu rotates refresh tokens.
 function refreshSession(): Promise<session.Session> {
   refreshInFlight ??= doRefresh().finally(() => {
     refreshInFlight = undefined;
